@@ -49,10 +49,14 @@ npm install
 npm start
 ```
 
-Kontrolu tématu lze spustit příkazem `npm run check`.
+## 🔭 Možný další rozvoj
 
-## 🔭 Omezení a další rozvoj
+Pro reálné nasazení bych řešení ověřil na širším produktovém katalogu a sjednotil chování šablony pro různé kombinace variant, médií a dostupnosti. Pod nákupní sekci bych dále doplnil bohatší produktovou prezentaci, skutečné recenze a social proof, například zákaznické příspěvky z Instagramu.
+
+Další rozvoj by zahrnoval také celý navazující nákupní tok: přepracování košíku, relevantní cross-sell v jeho obsahu, případný cross-sell popup po přidání produktu a úpravu checkoutu tak, aby vizuálně i funkčně navazoval na produktovou stránku. Následovalo by uživatelské testování, analytika interakcí, end-to-end testy nákupního procesu a optimalizace načítání médií.
+
+## ⏱️ Omezení a časové úspory case study
 
 Rozsah case study neumožnil dokončit produkční automatizaci, překlady, všechny formáty cen ani rozsáhlejší úpravy administrace. Homepage má z časových důvodů pevně sestavenou strukturu a slouží především jako vizuální doplnění produktové stránky. V produkčním řešení bych její obsah převedl na plně konfigurovatelné sekce a bloky v Theme editoru.
 
-Pro reálné nasazení bych řešení ověřil na širším produktovém katalogu a sjednotil chování šablony pro různé kombinace variant, médií a dostupnosti. Pod nákupní sekci bych dále doplnil bohatší produktovou prezentaci, skutečné recenze a social proof, například zákaznické příspěvky z Instagramu. Následovalo by uživatelské testování, analytika interakcí, end-to-end testy nákupního procesu a optimalizace načítání médií. Trial verze Shopify navíc neumožnila přidat k produktu video; galerie je na něj připravená, ale nebylo možné ji ověřit s reálným produktovým videem.
+Trial verze Shopify navíc neumožnila přidat k produktu video. Galerie je na něj připravená, ale nebylo možné ji ověřit s reálným produktovým videem.
