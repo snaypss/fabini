@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "fabini_homepage": {
+      "type": "fabini-homepage",
+      "settings": {
+        "eyebrow": "Úplná novinka",
+        "heading": "(R)Evoluce, to je Mattia 3.0",
+        "button_label": "Objevit Mattiu",
+        "hero_link": "",
+        "overlay_opacity": 35,
+        "collection_heading": "Aktuální bestsellery",
+        "collection": "aktualni-bestsellery",
+        "products_to_show": 5,
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "fabini_homepage"
+  ]
+}

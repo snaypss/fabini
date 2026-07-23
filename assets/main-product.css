@@ -1,0 +1,707 @@
+.fabini-buy {
+  --fabini-buy-red: #ff3b30;
+  --fabini-buy-green: #118c00;
+  --fabini-buy-surface: #f5f5f7;
+  --fabini-buy-border: #e5e5ea;
+  display: block;
+  width: calc(100% - 3rem);
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: 3rem 0 8rem;
+  color: #232323;
+  font-family: "SF Compact Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Shopify CLI sync */
+
+.main-product__legacy {
+  display: none !important;
+}
+
+.fabini-buy :is(h1, h2, h3, button, input) {
+  font-family: inherit;
+}
+
+.fabini-buy__breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.fabini-buy__breadcrumbs a,
+.fabini-buy__breadcrumbs span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.6rem;
+  padding: 0.4rem 1.1rem;
+  color: #8e8e93;
+  background: var(--fabini-buy-surface);
+  border-radius: 0.8rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.fabini-buy__breadcrumbs li:first-child :is(a, span) {
+  border-radius: 2rem .8rem .8rem  2rem;
+}
+
+.fabini-buy__breadcrumbs li:last-child :is(a, span) {
+  border-radius: .8rem 2rem 2rem  .8rem;}
+
+.fabini-buy__layout {
+  display: grid;
+  gap: 3rem;
+}
+
+.fabini-buy__gallery {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: var(--fabini-buy-surface);
+  border-radius: 2rem;
+}
+
+.fabini-buy__track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.fabini-buy__slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.fabini-buy__media,
+.fabini-buy__slide :is(img, video, iframe, model-viewer) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+.fabini-buy__slide iframe {
+  aspect-ratio: 16 / 9;
+  object-fit: initial;
+}
+
+.fabini-buy__gallery-button {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  width: 5.6rem;
+  height: 5.6rem;
+  padding: 0;
+  color: #fff;
+  background: rgba(28, 28, 30, 0.16);
+  border: 0;
+  border-radius: 50%;
+  opacity: 0;
+  place-items: center;
+  transform: translateY(-50%);
+  transition: background-color 160ms ease, opacity 160ms ease, transform 160ms ease;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.fabini-buy__gallery-button:hover {
+  background: rgba(28, 28, 30, 0.28);
+  transform: translateY(-50%) scale(1.04);
+}
+
+.fabini-buy__gallery-button:focus-visible,
+.fabini-buy__gallery:hover .fabini-buy__gallery-button,
+.fabini-buy__gallery:focus-within .fabini-buy__gallery-button {
+  opacity: 1;
+}
+
+.fabini-buy__gallery-button--previous {
+  left: 2.4rem;
+}
+
+.fabini-buy__gallery-button--next {
+  right: 2.4rem;
+}
+
+.fabini-buy__gallery-button svg {
+  width: 2.4rem;
+  height: 2.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.1;
+}
+
+.fabini-buy__gallery-status {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.8rem;
+  z-index: 2;
+  padding: 0.5rem 0.9rem;
+  color: #636366;
+  background: rgba(255, 255, 255, 0.76);
+  border-radius: 999px;
+  font-size: 1.15rem;
+  line-height: 1;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.fabini-buy__details {
+  min-width: 0;
+}
+
+.fabini-buy__sale-label {
+  display: block;
+  color: var(--fabini-buy-red);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.fabini-buy__title {
+  margin: 0;
+  color: #232323;
+  font-size: 3.4rem;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.fabini-buy__lede {
+  display: -webkit-box;
+  margin: 1rem 0 0;
+  overflow: hidden;
+  color: #8e8e93;
+  font-size: 1.5rem;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-weight: 300;
+}
+
+.fabini-buy__rating {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.1rem;
+}
+
+.fabini-buy__stars {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: #ffcc00;
+}
+
+.fabini-buy__stars img {
+  display: block;
+  width: auto;
+  height: 1.8rem;
+}
+
+.fabini-buy__rating-value {
+  color: #8e8e93;
+  font-size: 1.3rem;
+}
+
+.fabini-buy__options {
+  display: grid;
+  gap: 2.4rem;
+  margin-top: 2.6rem;
+}
+
+.fabini-buy__option {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fabini-buy__option legend {
+  margin-bottom: 1rem;
+  padding: 0;
+  color: #232323;
+  font-size: 1.7rem;
+  font-weight: 500;
+}
+
+.fabini-buy__option-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.fabini-buy__option-button {
+  min-width: 0;
+  min-height: 7rem;
+  padding: 1rem;
+  color: #232323;
+  background: #fff;
+  border: 0.1rem solid var(--fabini-buy-border);
+  border-radius: 1.2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
+}
+
+.fabini-buy__option-button:hover {
+  border-color: #8e8e93;
+}
+
+.fabini-buy__option-button[aria-pressed="true"] {
+  border-color: #1c1c1e;
+  box-shadow: inset 0 0 0 0.1rem #1c1c1e;
+}
+
+.fabini-buy__option-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.fabini-buy__option-name {
+  display: block;
+  font-size: 1.65rem;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.fabini-buy__option-note {
+  display: block;
+  margin-top: 0.5rem;
+  color: #8e8e93;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.fabini-buy__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.fabini-buy__swatch {
+  position: relative;
+  width: 3.8rem;
+  height: 3.8rem;
+  padding: 0;
+  background: var(--swatch-background);
+  background-position: var(--swatch-focal-point, center);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border: 0.3rem solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.1rem #d1d1d6;
+  cursor: pointer;
+}
+
+.fabini-buy__swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 0.2rem #1c1c1e;
+}
+
+.fabini-buy__swatch:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.fabini-buy__selected-option {
+  margin: 0.9rem 0 0;
+  color: #232323;
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+
+.fabini-buy__cross-sell {
+  margin-top: 3rem;
+}
+
+.fabini-buy__cross-sell h2 {
+  margin: 0 0 1rem;
+  color: #232323;
+  font-size: 1.7rem;
+  font-weight: 650;
+}
+
+.fabini-buy__cross-sell-card {
+  display: grid;
+  grid-template-columns: 5.6rem minmax(0, 1fr) auto;
+  gap: 1.2rem;
+  align-items: center;
+  min-height: 7.2rem;
+  padding: 0.9rem 1rem;
+  border: 0.1rem solid var(--fabini-buy-border);
+  border-radius: 1.2rem;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.fabini-buy__cross-sell-card.is-selected,
+.fabini-buy__cross-sell-card:has(.fabini-buy__cross-sell-button[aria-pressed="true"]) {
+  border-color: #232323;
+}
+
+.fabini-buy__cross-sell-image {
+  width: 5.6rem;
+  height: 5.6rem;
+  object-fit: contain;
+  background: var(--fabini-buy-surface);
+  border-radius: 0.8rem;
+}
+
+.fabini-buy__cross-sell-title {
+  margin: 0;
+  color: #232323;
+  font-size: 1.45rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.fabini-buy__cross-sell-meta {
+  margin: 0.3rem 0 0;
+  color: #8e8e93;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.fabini-buy__cross-sell-button {
+  min-width: 9.4rem;
+  min-height: 3.8rem;
+  padding: 0.7rem 1.4rem;
+  color: #fff;
+  background: #3a3a3c;
+  border: 0;
+  border-radius: 0.9rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.fabini-buy__cross-sell-button[aria-pressed="true"] {
+  color: #232323;
+  background: #f5f5f7;
+}
+
+.fabini-buy__cross-sell-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.fabini-buy__purchase-card {
+  margin-top: 3.4rem;
+  padding: 2rem;
+  background: #f5f5f7;
+  border-radius: 1.6rem 1.6rem 0 0;
+}
+
+.fabini-buy__fulfilment {
+  display: grid;
+  gap: 0.6rem;
+  color: #232323;
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+.fabini-buy__fulfilment p {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.fabini-buy__fulfilment img {
+  display: block;
+  width: 1.7rem;
+  height: 1.7rem;
+  object-fit: contain;
+}
+
+.fabini-buy__fulfilment .fabini-buy__cross-sell-summary {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+}
+
+.fabini-buy__fulfilment .fabini-buy__cross-sell-summary[hidden] {
+  display: none;
+}
+
+.fabini-buy__cross-sell-plus {
+  display: block;
+  width: 1.7rem;
+  height: 1.7rem;
+  object-fit: contain;
+}
+
+.fabini-buy__cross-sell-summary-price {
+  padding-left: 1.5rem;
+  white-space: nowrap;
+}
+
+.fabini-buy__purchase {
+  margin-top: 1rem;
+}
+
+.fabini-buy__price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.fabini-buy__price-compare {
+  color: #8e8e93;
+  font-size: 1.35rem;
+  text-decoration: line-through;
+}
+
+.fabini-buy__price-current {
+  color: #232323;
+  font-size: 1.8rem;
+  font-weight: 650;
+}
+
+.fabini-buy__tax-note {
+  display: block;
+  margin-top: 0.1rem;
+  color: #8e8e93;
+  font-size: 1.1rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.fabini-buy__sticky-add {
+  padding: 0 2rem 2rem;
+  background: #f5f5f7;
+  border-radius: 0 0 1.6rem 1.6rem;
+}
+
+.fabini-buy__sticky-add product-form {
+  display: block;
+}
+
+.fabini-buy__add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 6rem;
+  padding: 1.2rem 2rem;
+  color: #fff;
+  background: #3a3a3c;
+  border: 0;
+  border-radius: 1.2rem;
+  font-size: 1.7rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.fabini-buy__add-button:hover {
+  background: #1c1c1e;
+}
+
+.fabini-buy__add-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.fabini-buy__add-button .loading__spinner {
+  position: absolute;
+}
+
+.fabini-buy__tabs {
+  margin-top: 4rem;
+}
+
+.fabini-buy__tab-list {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.fabini-buy__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 0 0 auto;
+  padding: 0.6rem 1rem;
+  color: #8e8e93;
+  background: transparent;
+  border: 0;
+  border-radius: 0.8rem;
+  font-size: 1.45rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fabini-buy__tab img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}
+
+.fabini-buy__tab[aria-selected="true"] {
+  color: #232323;
+  background: var(--fabini-buy-surface);
+}
+
+.fabini-buy__tab-panel {
+  padding-top: 1.8rem;
+  color: #8e8e93;
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.fabini-buy__tab-panel[hidden] {
+  display: none;
+}
+
+.fabini-buy__tab-panel :is(p, ul, ol) {
+  margin-top: 0;
+}
+
+.fabini-buy__tab-panel h3 {
+  margin: 2rem 0 0.8rem;
+  color: #636366;
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+
+.fabini-buy__error {
+  margin: 0 0 1rem;
+  color: var(--fabini-buy-red);
+  font-size: 1.25rem;
+}
+
+@media screen and (min-width: 750px) {
+  .fabini-buy__layout {
+    gap: 4rem;
+  }
+
+  .fabini-buy__title {
+    font-size: 3.4rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .fabini-buy {
+    width: calc(100% - 6rem);
+    padding-top: 4.4rem;
+  }
+
+  .fabini-buy__layout {
+    grid-template-columns: minmax(0, 1.95fr) minmax(38rem, 0.95fr);
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .fabini-buy__gallery {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+
+  .fabini-buy__title {
+    font-size: 3.4rem;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .fabini-buy__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fabini-buy__details {
+    max-width: 72rem;
+  }
+
+  .fabini-buy__gallery-button {
+    width: 4.6rem;
+    height: 4.6rem;
+    opacity: 1;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .fabini-buy {
+    padding-top: 2rem;
+  }
+
+  .fabini-buy__purchase-card {
+    padding: 1.6rem;
+    border-radius: 1.4rem;
+  }
+
+  .fabini-buy__sticky-add {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin: 0 -0.1rem;
+    padding: 4.8rem 0 calc(1.2rem + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 0,
+      rgba(255, 255, 255, 0.9) 38%,
+      #fff 58%
+    );
+    border-radius: 0;
+  }
+
+  .fabini-buy__breadcrumbs {
+    gap: 0.5rem;
+  }
+
+  .fabini-buy__breadcrumbs a,
+  .fabini-buy__breadcrumbs span {
+    min-height: 2.4rem;
+    padding-inline: 0.8rem;
+    font-size: 1.1rem;
+  }
+
+  .fabini-buy__gallery {
+    border-radius: 1.4rem;
+  }
+
+  .fabini-buy__gallery-button--previous {
+    left: 1.2rem;
+  }
+
+  .fabini-buy__gallery-button--next {
+    right: 1.2rem;
+  }
+
+  .fabini-buy__add-button {
+    min-height: 5.8rem;
+    font-size: 1.7rem;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .fabini-buy__cross-sell-card {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+
+  .fabini-buy__cross-sell-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fabini-buy__track,
+  .fabini-buy__gallery-button {
+    transition: none;
+  }
+}

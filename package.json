@@ -1,0 +1,20 @@
+{
+  "name": "fabini-shopify-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FABINI Shopify product page case study based on Dawn.",
+  "scripts": {
+    "start": "PATH=./.tools/node-v22.14.0-darwin-arm64/bin:$PATH shopify theme dev --environment default --ignore config/settings_data.json --ignore 'templates/*.json'",
+    "dev": "PATH=./.tools/node-v22.14.0-darwin-arm64/bin:$PATH shopify theme dev --ignore config/settings_data.json --ignore 'templates/*.json'",
+    "pull": "PATH=./.tools/node-v22.14.0-darwin-arm64/bin:$PATH shopify theme pull",
+    "push:unpublished": "PATH=./.tools/node-v22.14.0-darwin-arm64/bin:$PATH shopify theme push --unpublished",
+    "check": "PATH=./.tools/node-v22.14.0-darwin-arm64/bin:$PATH shopify theme check",
+    "package": "PATH=./.tools/node-v22.14.0-darwin-arm64/bin:$PATH shopify theme package"
+  },
+  "devDependencies": {
+    "@shopify/cli": "latest"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

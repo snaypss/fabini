@@ -1,0 +1,448 @@
+.fabini-home {
+  --fabini-green: #118c00;
+  --fabini-surface: #f5f5f5;
+  padding: 2.2rem 0 8rem;
+  color: #111;
+  background: #fff;
+  font-family: "SF Compact Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+.fabini-home :is(h1, h2, h3, button, input, select, textarea) {
+  font-family: inherit;
+}
+
+.fabini-home__inner {
+  width: calc(100% - 3rem);
+  max-width: 160rem;
+  margin-inline: auto;
+}
+
+.fabini-home__hero {
+  position: relative;
+  display: grid;
+  min-height: 42rem;
+  overflow: hidden;
+  color: #fff;
+  background: #454545;
+  border-radius: 2rem;
+  isolation: isolate;
+}
+
+.fabini-home__hero-media,
+.fabini-home__hero-media::after,
+.fabini-home__hero-placeholder {
+  position: absolute;
+  inset: 0;
+}
+
+.fabini-home__hero-media::after {
+  content: '';
+  z-index: 1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.48) 0%,
+      rgba(0, 0, 0, 0.24) 24%,
+      rgba(0, 0, 0, 0.04) 48%,
+      rgba(0, 0, 0, 0) 68%
+    ),
+    rgba(0, 0, 0, calc(var(--fabini-hero-overlay) * 0.45));
+}
+
+.fabini-home__hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fabini-home__hero-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #777;
+}
+
+.fabini-home__hero-content {
+  position: relative;
+  z-index: 2;
+  align-self: start;
+  justify-self: center;
+  max-width: 72rem;
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+}
+
+.fabini-home__eyebrow {
+  margin: 0 0 0.7rem;
+  color: #2cc717;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.fabini-home__title {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(3rem, 3vw, 4.2rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.fabini-home__hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20.8rem;
+  height: 4rem;
+  margin-top: 2rem;
+  padding: 0 2.4rem;
+  color: #fff;
+  background: var(--fabini-green);
+  border-radius: 1rem;
+  font-size: 1.6rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.fabini-home__hero-button:hover {
+  color: #fff;
+  background: #0f7200;
+  transform: translateY(-1px);
+}
+
+.fabini-home__section {
+  margin-top: 3.6rem;
+}
+
+.fabini-home__section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.fabini-home__section-heading h2,
+.fabini-home__reviews-heading h2 {
+  margin: 0;
+  color: #1c1c1e;
+  font-size: clamp(2.6rem, 2.5vw, 3.2rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.fabini-home__collection-link {
+  color: #1c1c1e;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fabini-home__products {
+  display: grid;
+  grid-auto-columns: minmax(25rem, 78vw);
+  grid-auto-flow: column;
+  gap: 1.6rem;
+  overflow-x: auto;
+  padding: 0 0 1.4rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.fabini-home__product {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.fabini-home__product-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: var(--fabini-surface);
+  border-radius: 1.6rem;
+}
+
+.fabini-home__product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 220ms ease;
+}
+
+.fabini-home__product-media:hover .fabini-home__product-image {
+  transform: scale(1.025);
+}
+
+.fabini-home__badge-slot {
+  display: flex;
+  align-items: flex-end;
+  min-height: 4.3rem;
+  padding-top: 2.2rem;
+}
+
+.fabini-home__badge {
+  display: inline-flex;
+  padding: 0.25rem 0.65rem;
+  color: #d46f00;
+  background: #fff2df;
+  border-radius: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.fabini-home__badge--sale {
+  color: #ff3b30;
+  background: #ffe5e3;
+}
+
+.fabini-home__product-title {
+  display: -webkit-box;
+  min-height: 4.2rem;
+  margin: 0.8rem 0 0;
+  overflow: hidden;
+  color: #3a3a3c;
+  font-size: 1.7rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.fabini-home__product-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.fabini-home__product-description {
+  display: -webkit-box;
+  min-height: 4.2rem;
+  margin: 0.6rem 0 0;
+  overflow: hidden;
+  color: #8e8e93;
+  font-size: 1.3rem;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.fabini-home__price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 1.6rem;
+  color: #636366;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.fabini-home__price-compare {
+  color: #8e8e93;
+  font-weight: 500;
+  text-decoration: line-through;
+}
+
+.fabini-home__price-sale {
+  color: #ff3b30;
+  font-weight: 650;
+}
+
+.fabini-home__empty {
+  grid-column: 1 / -1;
+  padding: 4rem 2rem;
+  text-align: center;
+  background: var(--fabini-surface);
+  border-radius: 1.6rem;
+}
+
+.fabini-home__claims {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(4rem, 6vw, 7rem);
+  padding: 2rem;
+  background: var(--fabini-surface);
+  border-radius: 2rem;
+}
+
+.fabini-home__claim {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-width: 0;
+  padding: 1.2rem;
+}
+
+.fabini-home__claim svg {
+  flex: 0 0 2.6rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.fabini-home__claim strong {
+  display: block;
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+.fabini-home__claim span {
+  display: block;
+  margin-top: 0.2rem;
+  color: rgba(var(--color-foreground), 0.58);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.fabini-home__reviews {
+  margin-top: clamp(4rem, 6vw, 7rem);
+  padding: clamp(2.4rem, 4vw, 4rem);
+  background: var(--fabini-surface);
+  border-radius: 2rem;
+  color: #1c1c1e;
+}
+
+.fabini-home__reviews-heading {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 70rem;
+  margin-bottom: 2.4rem;
+}
+
+.fabini-home__reviews-heading h2 {
+  color: #1c1c1e;
+}
+
+.fabini-home__stars {
+  color: var(--fabini-green);
+  font-size: 1.7rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.fabini-home__reviews-intro {
+  margin: 0;
+  color: #8e8e93;
+  font-size: 1.4rem;
+}
+
+.fabini-home__review-grid {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.fabini-home__review {
+  display: flex;
+  flex-direction: column;
+  min-height: 18rem;
+  padding: 2rem;
+  color: #3a3a3c;
+  background: #fff;
+  border: 0.1rem solid #e5e5ea;
+  border-radius: 1.6rem;
+}
+
+.fabini-home__review p {
+  margin: 1.4rem 0 2rem;
+  font-size: 1.4rem;
+  font-weight: 450;
+  line-height: 1.45;
+}
+
+.fabini-home__review footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  color: #3a3a3c;
+  font-size: 1.25rem;
+}
+
+.fabini-home__verified {
+  color: var(--fabini-green);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+@media screen and (min-width: 750px) {
+  .fabini-home {
+    padding-top: 3rem;
+  }
+
+  .fabini-home__inner {
+    width: calc(100% - 6rem);
+  }
+
+  .fabini-home__hero {
+    min-height: 0;
+    aspect-ratio: 2.4 / 1;
+  }
+
+  .fabini-home__hero-content {
+    padding-top: 3rem;
+  }
+
+  .fabini-home__products {
+    grid-auto-columns: minmax(22rem, 1fr);
+  }
+
+  .fabini-home__claims {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .fabini-home__review-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .fabini-home__hero {
+    min-height: 46rem;
+    border-radius: 1.4rem;
+  }
+
+  .fabini-home__hero-content {
+    padding-top: 4rem;
+  }
+
+  .fabini-home__title {
+    font-size: 3.2rem;
+  }
+
+  .fabini-home__hero-button {
+    min-width: 17.6rem;
+  }
+
+  .fabini-home__section-heading {
+    align-items: flex-end;
+  }
+
+  .fabini-home__collection-link {
+    white-space: nowrap;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .fabini-home__products {
+    grid-auto-flow: initial;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fabini-home__hero-button,
+  .fabini-home__product-image {
+    transition: none;
+  }
+}

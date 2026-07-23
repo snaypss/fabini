@@ -1,0 +1,5 @@
+# Store-specific Theme editor state stays remote-only.
+config/settings_data.json
+
+# Preserve section settings, images and spacing configured in the Theme editor.
+templates/*.json
